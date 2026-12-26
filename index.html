@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>An Invitation for Natalie</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    text-align: center;
+    position: relative;
+  }
+  .hidden { display: none; }
+  .bg-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(96,165,250,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .subtitle {
+    font-size: 1.15rem;
+    opacity: 0.7;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+  .tap-area {
+    margin-top: 60px;
+    padding: 20px 40px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 40px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    animation: glow 2s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { border-color: rgba(255,255,255,0.2); }
+    50% { border-color: rgba(96,165,250,0.6); }
+  }
+  .card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 32px 24px;
+    max-width: 400px;
+    width: 100%;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .gold { color: #fbbf24; }
+  .flight-block {
+    background: rgba(0,0,0,0.3);
+    border-radius: 16px;
+    padding: 18px;
+    margin: 14px 0;
+    text-align: left;
+  }
+  .flight-block .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #60a5fa;
+    margin-bottom: 6px;
+  }
+  .flight-block .times {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 4px 0;
+  }
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin: 24px 0 4px;
+  }
+  .buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    width: 100%;
+  }
+  button {
+    flex: 1;
+    padding: 18px 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  button:active { transform: scale(0.97); }
+  .yes {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+  }
+  .no {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .result-emoji { font-size: 4rem; margin-bottom: 16px; }
+  a.skyscanner {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 28px;
+    background: #0770e3;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  small { opacity: 0.7; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<!-- Welcome Screen -->
+<div id="welcome" class="screen" onclick="showOffer()">
+  <div class="bg-glow"></div>
+  <div style="font-size: 3.5rem; margin-bottom: 12px;">✨</div>
+  <h1>Natalie</h1>
+  <p class="subtitle">Something special is waiting</p>
+  <div class="tap-area">Tap to open</div>
+</div>
+
+<!-- Offer Screen -->
+<div id="offer" class="screen hidden">
+  <div class="card">
+    <div style="font-size: 2.5rem; margin-bottom: 8px;">🌴</div>
+    <h1 style="font-size: 2.1rem;">Gold Coast</h1>
+    <p style="opacity: 0.8; margin-bottom: 20px;">You, Luke & Layla<br>4 – 8 January 2027</p>
+    
+    <div class="flight-block">
+      <div class="label">Outbound · Monday 4 Jan</div>
+      <div class="times">6:50 PM → 7:55 PM</div>
+      <div>Melbourne Tullamarine → Gold Coast</div>
+      <small>Jetstar · Direct · 2h 05</small>
+    </div>
+    
+    <div class="flight-block">
+      <div class="label">Return · Friday 8 Jan</div>
+      <div class="times">8:35 PM → 11:50 PM</div>
+      <div>Gold Coast → Melbourne Tullamarine</div>
+      <small>Jetstar · Direct</small>
+    </div>
+    
+    <div class="price gold">$440</div>
+    <small>per person · $1,320 for three</small>
+    <p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.7;">Checked bag not included — add 23kg online</p>
+    
+    <div class="buttons">
+      <button class="yes" onclick="answer(true)">Yes, I'm in</button>
+      <button class="no" onclick="answer(false)">Not this time</button>
+    </div>
+    
+    <a href="https://www.skyscanner.com.au/transport/flights/mel/ool/270104/270108/?adultsv2=3&cabinclass=economy&rtn=1&preferdirects=true" 
+       class="skyscanner" target="_blank">
+      View on Skyscanner
+    </a>
+  </div>
+</div>
+
+<!-- Result Screen -->
+<div id="result" class="screen hidden">
+  <div id="resultContent"></div>
+</div>
+
+<script>
+function showOffer() {
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('offer').classList.remove('hidden');
+}
+
+function answer(yes) {
+  document.getElementById('offer').classList.add('hidden');
+  const res = document.getElementById('result');
+  const content = document.getElementById('resultContent');
+  res.classList.remove('hidden');
+  
+  if (yes) {
+    content.innerHTML = `
+      <div class="result-emoji">🎉</div>
+      <h1>It's a yes</h1>
+      <p style="margin: 16px 0 24px; opacity: 0.85;">Luke's booking it.<br>See you on the Gold Coast.</p>
+      <a href="https://www.skyscanner.com.au/transport/flights/mel/ool/270104/270108/?adultsv2=3&cabinclass=economy&rtn=1&preferdirects=true" 
+         class="skyscanner" target="_blank">
+        Open the flights
+      </a>
+    `;
+  } else {
+    content.innerHTML = `
+      <div class="result-emoji">💛</div>
+      <h1>All good</h1>
+      <p style="margin-top: 16px; opacity: 0.8;">Maybe another time.<br>Luke will keep looking.</p>
+    `;
+  }
+}
+</script>
+</body>
+</html>
